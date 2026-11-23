@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"math"
 	"slices"
@@ -28,7 +29,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	for i, s := range strings.Split(input, "\r\n\r\n") {
+	for i, s := range tools.SplitSeparatedLines(input) {
 		switch i {
 		case 0:
 			d.seeds = d.parseValues(s)
@@ -60,7 +61,7 @@ func (d *Day) parseValues(values string) []int {
 
 func (d *Day) parseMap(input string) [][]int {
 	var mapSlice [][]int
-	for _, s := range strings.Split(input, "\r\n") {
+	for _, s := range tools.SplitNewLines(input) {
 		parsedValues := d.parseValues(s)
 		if parsedValues != nil {
 			mapSlice = append(mapSlice, parsedValues)

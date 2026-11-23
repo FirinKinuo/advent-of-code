@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"slices"
 	"strconv"
@@ -69,7 +70,7 @@ func (d *Day) SecondProblem() int {
 }
 
 func (d *Day) PrepareInput(input string) {
-	inputCards := strings.Split(input, "\r\n")
+	inputCards := tools.SplitNewLines(input)
 	d.cards = make([][][]int, len(inputCards))
 
 	for i, card := range inputCards {

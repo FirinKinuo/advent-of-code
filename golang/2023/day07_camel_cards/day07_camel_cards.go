@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"slices"
 	"strconv"
@@ -103,7 +104,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	for _, line := range strings.Split(input, "\r\n") {
+	for _, line := range tools.SplitNewLines(input) {
 		split := strings.Split(line, " ")
 		bet, _ := strconv.Atoi(split[1])
 		d.games = append(d.games, game{cards: d.convertCardsToInts(split[0], false), bet: bet})

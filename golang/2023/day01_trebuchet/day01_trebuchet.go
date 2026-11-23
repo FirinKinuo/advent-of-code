@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"strconv"
 	"strings"
@@ -35,8 +36,8 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	d.calibrations = strings.Split(input, "\r\n")
-	d.calibrationsWithReplacedLetters = strings.Split(d.replaceLettersByDigits(input), "\r\n")
+	d.calibrations = tools.SplitNewLines(input)
+	d.calibrationsWithReplacedLetters = tools.SplitNewLines(d.replaceLettersByDigits(input))
 }
 
 func (d *Day) FirstProblem() int {

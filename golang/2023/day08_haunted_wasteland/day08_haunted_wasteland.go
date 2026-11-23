@@ -23,7 +23,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	tabs := strings.Split(input, "\r\n\r\n")
+	tabs := tools.SplitSeparatedLines(input)
 	d.instructions = make([]int, 0, len(tabs[0]))
 
 	for _, instruction := range tabs[0] {
@@ -35,7 +35,7 @@ func (d *Day) PrepareInput(input string) {
 		d.instructions = append(d.instructions, direction)
 	}
 
-	for _, node := range strings.Split(tabs[1], "\r\n") {
+	for _, node := range tools.SplitNewLines(tabs[1]) {
 		d.network[node[:3]] = strings.Split(node[7:len(node)-1], ", ")
 	}
 }

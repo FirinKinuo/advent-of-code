@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"strings"
 )
@@ -36,7 +37,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	data := strings.Split(input, "\r\n")
+	data := tools.SplitNewLines(input)
 	d.matrix = make([][]rune, 0, len(data))
 
 	for i, line := range data {

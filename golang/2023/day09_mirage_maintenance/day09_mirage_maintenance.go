@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"strconv"
 	"strings"
@@ -22,7 +23,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	dataset := strings.Split(input, "\r\n")
+	dataset := tools.SplitNewLines(input)
 	d.dataset = make([][]int, len(dataset))
 	for i, data := range dataset {
 		d.dataset[i] = make([]int, 0, len(data))

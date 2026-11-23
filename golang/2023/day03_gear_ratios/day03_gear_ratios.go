@@ -3,9 +3,9 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"strconv"
-	"strings"
 )
 
 type position struct {
@@ -52,7 +52,7 @@ func (d *Day) FirstProblem() int {
 }
 
 func (d *Day) PrepareInput(input string) {
-	d.engineScheme = strings.Split(input, "\r\n")
+	d.engineScheme = tools.SplitNewLines(input)
 	d.rowLen = len(d.engineScheme)
 	d.gearsRow = make([][]gear, d.rowLen)
 

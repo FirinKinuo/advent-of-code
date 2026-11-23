@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"math"
 	"strconv"
@@ -16,7 +17,7 @@ type Day struct {
 }
 
 func NewDay(inputType problem.InputType) (*Day, error) {
-	template, err := problem.NewDayTemplate("2023", "day_06_wait_for_it", inputType)
+	template, err := problem.NewDayTemplate("2023", "day06_wait_for_it", inputType)
 	if err != nil {
 		return nil, fmt.Errorf("new day template: %s", err)
 	}
@@ -24,7 +25,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	for i, line := range strings.Split(input, "\r\n") {
+	for i, line := range tools.SplitNewLines(input) {
 		switch i {
 		case 0:
 			d.time = d.parseInts(line[5:])

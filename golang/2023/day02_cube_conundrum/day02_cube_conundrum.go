@@ -3,6 +3,7 @@ package main
 import (
 	"fmt"
 	"github.com/FirinKinuo/advent-of-code"
+	"github.com/FirinKinuo/advent-of-code/tools"
 	"log"
 	"regexp"
 	"strconv"
@@ -23,7 +24,7 @@ func NewDay(inputType problem.InputType) (*Day, error) {
 }
 
 func (d *Day) PrepareInput(input string) {
-	d.games = strings.Split(input, "\r\n")
+	d.games = tools.SplitNewLines(input)
 }
 
 func (d *Day) FirstProblem() int {
