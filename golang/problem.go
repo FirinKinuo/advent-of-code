@@ -15,6 +15,10 @@ const (
 	ProblemInput InputType = "input.txt"
 )
 
+// InputEnv overrides the input file passed to NewDayTemplate when it is set.
+// For example, AOC_INPUT=test.txt runs a day with its test input.
+const InputEnv = "AOC_INPUT"
+
 type Solver interface {
 	Year() string
 	DayName() string

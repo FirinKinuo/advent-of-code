@@ -2,6 +2,7 @@ package problem
 
 import (
 	"fmt"
+	"os"
 	"path"
 )
 
@@ -15,6 +16,9 @@ func NewDayTemplate(year string, name string, inputType InputType) (*DayTemplate
 	day := &DayTemplate{
 		year: year,
 		name: name,
+	}
+	if input := os.Getenv(InputEnv); input != "" {
+		inputType = InputType(input)
 	}
 	p, err := NewProblem(path.Join(year, day.name, string(inputType)))
 	if err != nil {
