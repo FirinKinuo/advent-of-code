@@ -23,8 +23,22 @@ type Solver interface {
 	Year() string
 	DayName() string
 	PrepareInput(input string)
+}
+
+type BasicFirstProblemSolver interface {
 	FirstProblem() int
+}
+
+type BasicSecondProblemSolver interface {
 	SecondProblem() int
+}
+
+type StringFirstProblemSolver interface {
+	FirstProblemString() string
+}
+
+type StringSecondProblemSolver interface {
+	SecondProblemString() string
 }
 
 type Problem struct {
@@ -50,14 +64,24 @@ func NewProblem(inputPath string) (*Problem, error) {
 func (p *Problem) Solve(solver Solver) {
 	fmt.Printf("\nStart solving %s: %s\n=========\n", solver.Year(), solver.DayName())
 	solver.PrepareInput(p.input)
-	p.solveAndPrint(solver.FirstProblem, 1)
-	p.solveAndPrint(solver.SecondProblem, 2)
+
+	if s, ok := solver.(BasicFirstProblemSolver); ok {
+		p.solveAndPrint(s.FirstProblem, 1)
+	}
+	if s, ok := solver.(StringFirstProblemSolver); ok {
+		p.solveAndPrint(s.FirstProblemString, 1)
+	}
+	if s, ok := solver.(BasicSecondProblemSolver); ok {
+		p.solveAndPrint(s.SecondProblem, 2)
+	}
+	if s, ok := solver.(StringSecondProblemSolver); ok {
+		p.solveAndPrint(s.SecondProblemString, 2)
+	}
 }
 
-func (p *Problem) solveAndPrint(solution func() int, problemNumber int) {
+func (p *Problem) solveAndPrint[T int | string](solution func() T, problemNumber int) {
 	fmt.Printf("Problem #%d\n", problemNumber)
-	solverStopwatch := time.Now()
+	start := time.Now()
 	result := solution()
-	solvingTime := time.Now().Sub(solverStopwatch)
-	fmt.Printf("Result: %d\nTime: %s\n=========\n", result, solvingTime)
+	fmt.Printf("Result: %v\nTime: %s\n=========\n", result, time.Since(start))
 }
